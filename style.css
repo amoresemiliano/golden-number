@@ -1,0 +1,94 @@
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&family=Inter:wght@400;600;800&display=swap');
+
+/* Base Styles & Typography */
+body {
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6, .font-oswald {
+    font-family: 'Oswald', sans-serif;
+}
+
+/* Page Section Visibility */
+.page-section {
+    display: none;
+    animation: fadeIn 0.3s ease-in-out;
+}
+.page-section.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Custom Gradients & Shadows */
+.gold-card {
+    background: linear-gradient(135deg, #bf953f 0%, #fcf6ba 25%, #b38728 50%, #fbf5b7 75%, #aa771c 100%);
+    background-size: 200% 200%;
+    animation: goldShimmer 5s ease infinite;
+    box-shadow: 0 15px 35px rgba(170, 119, 28, 0.35), inset 0 2px 0 rgba(255, 255, 255, 0.4);
+}
+
+@keyframes goldShimmer {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Pentagon Container */
+.pentagon-container {
+    position: relative;
+    width: 100%;
+    max-width: 320px;
+    margin: 0 auto;
+}
+
+canvas#pentagonoCanvas {
+    max-width: 100% !important;
+    height: auto !important;
+    cursor: pointer;
+}
+
+/* Status Indicator Dots */
+.status-dot {
+    height: 8px;
+    width: 8px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+/* Alert Flags */
+.red-flag {
+    border-left: 4px solid #ef4444;
+    background-color: #fef2f2;
+}
+.orange-flag {
+    border-left: 4px solid #f97316;
+    background-color: #fff7ed;
+}
+.yellow-flag {
+    border-left: 4px solid #eab308;
+    background-color: #fefce8;
+}
+.green-flag {
+    border-left: 4px solid #22c55e;
+    background-color: #f0fdf4;
+}
+
+/* Navigation Utilities */
+.filter-scroll::-webkit-scrollbar {
+    display: none;
+}
+.filter-scroll {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+}
+
+/* Utilities */
+.animate-fade-in {
+    animation: fadeIn 0.4s ease-out forwards;
+}
