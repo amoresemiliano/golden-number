@@ -7,61 +7,88 @@ const app = {
     // 1. CONFIGURACIÓN DE OBJETIVOS (Tus métricas de éxito)
     config: {
         objetivos: {
-            rentabilidad: 0.70, // 70% de margen bruto 
-            laboral: 60,       // 60€ venta/hora persona 
-            financiera: 0.20,  // Deuda no mayor al 20% de ingresos 
+            ventas: 0.70,      // 70% de margen bruto
+            operativa: 0.05,   // Máximo 5% merma/desviación stock
             reputacion: 4.5,   // Objetivo de 4.5 estrellas 
-            operativa: 0.05    // Máximo 5% merma/desviación stock 
+            finanzas: 0.20,    // Deuda no mayor al 20% de ingresos
+            personal: 60       // 60€ venta/hora persona
         },
         pesos: {
-            rentabilidad: 0.30, // 30% del VGN 
-            laboral: 0.20,      // 20% del VGN 
-            financiera: 0.20,   // 20% del VGN 
-            reputacion: 0.15,   // 15% del VGN 
-            operativa: 0.15     // 15% del VGN 
+            ventas: 0.30,      // 30% del VGN
+            operativa: 0.15,   // 15% del VGN
+            reputacion: 0.15,  // 15% del VGN
+            finanzas: 0.20,    // 20% del VGN
+            personal: 0.20     // 20% del VGN
         }
     },
 
     // 2. DATOS REALES (Lo que llega de tu negocio) 
     datosReales: {
-        rentabilidad: 0.62,     // 🔴 Bajo objetivo (62%) 
-        laboral: 45,            // 🟠 Un poco flojo (45€/h) 
-        financiera: 0.15,       // 🟢 Saneado (Gasto bajo en deuda) 
-        reputacion: 4.8,        // 🟢 Excelente (4.8 estrellas) 
-        operativa: 0.08         // 🟡 Alerta de merma (8%) 
+        ventas: 0.62,          // 🔴 Bajo objetivo (62%)
+        operativa: 0.08,       // 🟡 Alerta de merma (8%)
+        reputacion: 4.8,       // 🟢 Excelente (4.8 estrellas)
+        finanzas: 0.15,        // 🟢 Saneado (Gasto bajo en deuda)
+        personal: 45           // 🟠 Un poco flojo (45€/h)
     },
 
     // UI Configuration
     iconos: {
-        rentabilidad: 'fa-chart-line',
-        laboral: 'fa-users-gear',
-        finanzas: 'fa-building-columns', // Used 'finanzas' for UI mapping, matches 'financiera' in logic
+        ventas: 'fa-chart-line',
+        operativa: 'fa-boxes-stacked',
         reputacion: 'fa-ranking-star',
-        operativa: 'fa-boxes-stacked'
+        finanzas: 'fa-building-columns',
+        personal: 'fa-users-gear'
     },
     
     nombresPilares: {
-        rentabilidad: 'Rentabilidad',
-        laboral: 'Eficiencia Laboral',
-        finanzas: 'Salud Financiera',
+        ventas: 'Ventas',
+        operativa: 'Operativa',
         reputacion: 'Reputación',
-        operativa: 'Control Operativo'
+        finanzas: 'Finanzas',
+        personal: 'Personal'
+    },
+
+    subtitulosPilares: {
+        ventas: 'Análisis de la Rentabilidad',
+        operativa: 'Control de Logística & Operaciones',
+        reputacion: 'Reseñas en Redes Sociales',
+        finanzas: 'Análisis de Gastos & Reinversión',
+        personal: 'Rendimiento de la Plantilla'
     },
 
     // 3. BASE DE DATOS DE ALERTAS (Histórico Simulado)
     // nivel: 'red', 'orange', 'yellow', 'green'
-    // pilar: 'rentabilidad', 'laboral', 'finanzas', 'reputacion', 'operativa'
+    // pilar: 'ventas', 'operativa', 'reputacion', 'finanzas', 'personal'
     alertasHistoricas: [
-        { id: 1, pilar: 'rentabilidad', nivel: 'red', titulo: 'MARGEN CRÍTICO', mensaje: 'Tu margen está al 62%. Revisa el coste de proteínas urgentemente.', fecha: 'Hoy, 10:30' },
+        { id: 1, pilar: 'ventas', nivel: 'red', titulo: 'MARGEN CRÍTICO', mensaje: 'Tu margen está al 62%. Revisa el coste de proteínas urgentemente.', fecha: 'Hoy, 10:30' },
         { id: 2, pilar: 'operativa', nivel: 'orange', titulo: 'MERMA ELEVADA', mensaje: 'Desviación del 8% detectada. Revisa el cierre de inventario de anoche.', fecha: 'Ayer, 23:45' },
         { id: 3, pilar: 'reputacion', nivel: 'green', titulo: 'REPUTACIÓN TOP', mensaje: 'Mantienes un 4.8. Nexus sugiere campaña de fidelización para clientes VIP.', fecha: 'Lun, 09:00' },
-        { id: 4, pilar: 'laboral', nivel: 'yellow', titulo: 'TURNO BAJO', mensaje: 'Rendimiento de 45€/h. Sugerencia: Optimizar personal el martes por la tarde.', fecha: 'Dom, 18:20' },
+        { id: 4, pilar: 'personal', nivel: 'yellow', titulo: 'TURNO BAJO', mensaje: 'Rendimiento de 45€/h. Sugerencia: Optimizar personal el martes por la tarde.', fecha: 'Dom, 18:20' },
         { id: 5, pilar: 'finanzas', nivel: 'green', titulo: 'DEUDA CONTROLADA', mensaje: 'Los gastos fijos representan solo el 15%. Flujo de caja sano.', fecha: '1 Mar, 08:00' },
-        { id: 6, pilar: 'rentabilidad', nivel: 'orange', titulo: 'TENDENCIA BAJA', mensaje: 'El coste del aceite de oliva ha subido un 15% este mes.', fecha: '28 Feb, 11:15' }
+        { id: 6, pilar: 'ventas', nivel: 'orange', titulo: 'TENDENCIA BAJA', mensaje: 'El coste del aceite de oliva ha subido un 15% este mes.', fecha: '28 Feb, 11:15' }
     ],
 
     // Estado actual de navegación
     currentSection: 'home',
+
+    toggleImportModal() {
+        const modal = document.getElementById('importModal');
+        const panel = document.getElementById('importPanel');
+
+        if (modal.classList.contains('hidden')) {
+            modal.classList.remove('hidden');
+            // Small timeout to allow display:block to apply before animating transform
+            setTimeout(() => {
+                panel.classList.remove('translate-y-full');
+            }, 10);
+        } else {
+            panel.classList.add('translate-y-full');
+            // Wait for transition to finish before hiding
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+    },
 
     init() {
         window.app = this;
@@ -75,10 +102,10 @@ const app = {
         const o = this.config.objetivos;
 
         return {
-            rentabilidad: Math.min(100, (d.rentabilidad / o.rentabilidad) * 100),
-            laboral: Math.min(100, (d.laboral / o.laboral) * 100),
+            ventas: Math.min(100, (d.ventas / o.ventas) * 100),
+            personal: Math.min(100, (d.personal / o.personal) * 100),
             // En finanzas y operativa, menos es más salud
-            finanzas: Math.max(0, (1 - (d.financiera / 0.40)) * 100), // Usamos 'finanzas' para UI
+            finanzas: Math.max(0, (1 - (d.finanzas / 0.40)) * 100),
             reputacion: (d.reputacion / 5) * 100,
             operativa: Math.max(0, (1 - (d.operativa / 0.20)) * 100)
         };
@@ -89,9 +116,9 @@ const app = {
         const escalas = this.obtenerEscalas();
         const pesos = this.config.pesos;
         
-        let score = (escalas.rentabilidad * pesos.rentabilidad) +
-                    (escalas.laboral * pesos.laboral) +
-                    (escalas.finanzas * pesos.financiera) + // Mapeo finanzas -> financiera
+        let score = (escalas.ventas * pesos.ventas) +
+                    (escalas.personal * pesos.personal) +
+                    (escalas.finanzas * pesos.finanzas) +
                     (escalas.reputacion * pesos.reputacion) +
                     (escalas.operativa * pesos.operativa);
         
@@ -157,6 +184,7 @@ const app = {
         
         // Actualizar UI de la sección de detalle
         document.getElementById('pilarTitle').innerText = this.nombresPilares[pilarKey];
+        document.getElementById('pilarSubtitle').innerText = this.subtitulosPilares[pilarKey];
         document.getElementById('pilarScore').innerText = `${score}%`;
         
         const iconEl = document.getElementById('pilarIcon');
@@ -220,8 +248,8 @@ const app = {
         if (window.myChart) window.myChart.destroy();
 
         // Mapear los keys a los labels
-        const labels = ['Rentabilidad', 'Laboral', 'Finanzas', 'Reputación', 'Operativa'];
-        const dataKeys = ['rentabilidad', 'laboral', 'finanzas', 'reputacion', 'operativa'];
+        const labels = ['Ventas', 'Personal', 'Finanzas', 'Reputación', 'Operativa'];
+        const dataKeys = ['ventas', 'personal', 'finanzas', 'reputacion', 'operativa'];
         const dataValues = dataKeys.map(k => escalas[k]);
 
         window.myChart = new Chart(ctx, {
@@ -302,7 +330,8 @@ const app = {
                             <i class="fa-solid ${this.iconos[key]}"></i>
                         </div>
                         <div>
-                            <p class="text-[10px] font-black uppercase tracking-widest text-gray-400 mb-0.5">${this.nombresPilares[key]}</p>
+                            <p class="text-[10px] font-black uppercase tracking-widest text-gray-800 mb-0.5">${this.nombresPilares[key]}</p>
+                            <p class="text-[9px] text-gray-400 uppercase tracking-widest mb-1">${this.subtitulosPilares[key]}</p>
                             <p class="text-lg font-black ${textColor}">${numValue}%</p>
                         </div>
                     </div>
